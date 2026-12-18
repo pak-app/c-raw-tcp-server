@@ -87,3 +87,10 @@ Thumbs.db
 
 # Test
 manual_test
+
+# Caches
+.cache/
+
+# agents
+FEEDBACK.md
+.agents/
