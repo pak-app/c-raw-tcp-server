@@ -5,6 +5,7 @@ A lightweight TCP server implementation in **C** using epoll for event-driven I/
 ---
 
 ## Features
+
 - Event-driven architecture using Linux epoll
 - Edge-triggered mode for high performance
 - Non-blocking socket handling
@@ -14,7 +15,8 @@ A lightweight TCP server implementation in **C** using epoll for event-driven I/
 ---
 
 ## Project Structure
-```
+
+```bash
 .
 ├── src/
 │   ├── main.c      # Entry point
@@ -67,10 +69,12 @@ python3 manual_test/tcp_client.py
 ---
 
 ## Signal Handling
+
 - Press `Ctrl+C` or send `SIGTERM` for graceful shutdown
 - The server will close all connections and clean up resources
 
 ---
 
 ## License
+
 MIT License
