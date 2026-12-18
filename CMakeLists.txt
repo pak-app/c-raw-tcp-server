@@ -26,19 +26,23 @@ if (CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 # ============================================
-# Test executable
+# Test executable (optional)
 # ============================================
-enable_testing()
+option(BUILD_TESTS "Build test executable" OFF)
 
-set(TEST_SOURCES
-    tests/test_framework.c
-    tests/tcp_server_tests.c
-)
+if(BUILD_TESTS)
+    enable_testing()
 
-add_executable(tests ${TEST_SOURCES})
+    set(TEST_SOURCES
+        tests/test_framework.c
+        tests/tcp_server_tests.c
+    )
 
-if (CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(tests PRIVATE -Wall -Wextra -Wshadow)
+    add_executable(tests ${TEST_SOURCES})
+
+    if (CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(tests PRIVATE -Wall -Wextra -Wshadow)
+    endif()
+
+    add_test(NAME tcp_server_tests COMMAND tests)
 endif()
-
-add_test(NAME tcp_server_tests COMMAND tests)

@@ -2,19 +2,18 @@
 
 .PHONY: all clean rebuild server test tests run
 
-# Default target: build everything
-all: server tests
+# Default target: build only server (no tests)
+all: server
 
 # Build the server executable
 server:
 	@cd build && cmake .. && make
 
-# Build and run tests
-tests: test
+# Build with tests
+test: tests
 
-# Build and run tests (alias)
-test:
-	@cd build && cmake .. && make tests
+tests:
+	@cd build && cmake -DBUILD_TESTS=ON .. && make tests
 	@cd build && ./tests
 
 # Build the server and run it
