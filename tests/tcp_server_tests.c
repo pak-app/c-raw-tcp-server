@@ -1,8 +1,13 @@
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include "test_framework.h"
 #include <sys/socket.h>
 #include <sys/epoll.h>
 #include <netinet/in.h>
 #include <unistd.h>
+#include <stdint.h>
 #include <fcntl.h>
 #include <errno.h>
 #include <signal.h>

@@ -46,7 +46,7 @@ make
 ### Alternative: Direct GCC
 
 ```bash
-gcc src/main.c src/tcp.c -I include -o server
+gcc -std=c17 src/main.c src/tcp.c -I include -o server
 ./server
 ```
 
